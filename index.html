@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rumus Lengkap Getaran & Gelombang</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #f0f8ff;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #4CAF50;
+        }
+        
+        h1 {
+            color: #2196F3;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+        }
+        
+        /* Menu Navigasi */
+        .menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 25px 0;
+            background: #E3F2FD;
+            padding: 15px;
+            border-radius: 10px;
+        }
+        
+        .menu-btn {
+            padding: 12px 20px;
+            background: white;
+            border: 2px solid #2196F3;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #2196F3;
+            transition: all 0.3s;
+        }
+        
+        .menu-btn:hover {
+            background: #2196F3;
+            color: white;
+        }
+        
+        .menu-btn.active {
+            background: #2196F3;
+            color: white;
+        }
+        
+        /* Konten */
+        .content {
+            display: none;
+        }
+        
+        .content.active {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        /* Tabel Simbol */
+        .symbol-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px 0;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        
+        .symbol-table th {
+            background: #2196F3;
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .symbol-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .symbol-table tr:hover {
+            background: #f5f9ff;
+        }
+        
+        .symbol {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #2196F3;
+            width: 60px;
+        }
+        
+        /* Rumus Box */
+        .formula-box {
+            background: #E8F5E9;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #4CAF50;
+            text-align: center;
+        }
+        
+        .formula {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #2E7D32;
+            margin: 10px 0;
+        }
+        
+        /* Detail Simbol */
+        .symbol-detail {
+            background: #FFF3E0;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #FF9800;
+        }
+        
+        .symbol-name {
+            color: #FF9800;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+        }
+        
+        /* Contoh Perhitungan */
+        .calculation-example {
+            background: #F3E5F5;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #9C27B0;
+        }
+        
+        .example-title {
+            color: #9C27B0;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .step {
+            margin: 10px 0;
+            padding-left: 20px;
+            border-left: 3px solid #2196F3;
+        }
+        
+        /* Latihan Soal */
+        .question-box {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 2px solid #E0E0E0;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+        
+        .question-text {
+            font-size: 1.1em;
+            margin-bottom: 15px;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 10px;
+        }
+        
+        .option {
+            padding: 12px;
+            background: #F5F5F5;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .option:hover {
+            background: #E3F2FD;
+            border-color: #2196F3;
+        }
+        
+        .option.correct {
+            background: #C8E6C9;
+            border-color: #4CAF50;
+            color: #2E7D32;
+        }
+        
+        .option.wrong {
+            background: #FFCDD2;
+            border-color: #F44336;
+            color: #C62828;
+        }
+        
+        .explanation {
+            background: #FFF3E0;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .explanation.show {
+            display: block;
+            animation: fadeIn 0.5s;
+        }
+        
+        /* Tombol */
+        .button {
+            padding: 12px 25px;
+            background: #2196F3;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            margin: 10px 5px;
+            transition: background 0.3s;
+        }
+        
+        .button:hover {
+            background: #1976D2;
+        }
+        
+        .button-check {
+            background: #4CAF50;
+        }
+        
+        .button-check:hover {
+            background: #388E3C;
+        }
+        
+        /* Responsif */
+        @media (max-width: 768px) {
+            .menu {
+                flex-direction: column;
+            }
+            
+            .menu-btn {
+                width: 100%;
+            }
+            
+            .options {
+                grid-template-columns: 1fr;
+            }
+            
+            .symbol-table {
+                font-size: 0.9em;
+            }
+        }
+        
+        /* Animasi */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .highlight {
+            background: #FFF9C4;
+            padding: 2px 5px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .emoji {
+            font-size: 1.2em;
+        }
+        
+        .important {
+            background: #FFEBEE;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #F44336;
+        }
+        
+        ul {
+            padding-left: 30px;
+            margin: 15px 0;
+        }
+        
+        li {
+            margin: 8px 0;
+        }
+        
+        .strategy-box {
+            background: #E1F5FE;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border-left: 5px solid #0288D1;
+        }
+        
+        .flowchart {
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 2px dashed #0288D1;
+        }
+        
+        .flow-step {
+            padding: 8px;
+            margin: 5px 0;
+            background: #E3F2FD;
+            border-radius: 5px;
+        }
+        
+        .note-box {
+            background: #FFF8E1;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border-left: 5px solid #FF8F00;
+        }
+        
+        .problem-category {
+            background: #F3E5F5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+        }
+        
+        .category-title {
+            color: #7B1FA2;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📐 Rumus Lengkap Getaran & Gelombang</h1>
+            <p class="subtitle">Penjelasan detail setiap simbol: λ, f, v, n, t, s, T</p>
+        </header>
+        
+        <div class="menu">
+            <button class="menu-btn active" data-target="symbols">🔤 Daftar Simbol</button>
+            <button class="menu-btn" data-target="formulas">🧮 Rumus Lengkap</button>
+            <button class="menu-btn" data-target="tips">💡 Tips & Alasan</button>
+            <button class="menu-btn" data-target="examples">📝 Contoh Soal</button>
+            <button class="menu-btn" data-target="practice">🎯 Latihan</button>
+        </div>
+        
+        <!-- DAFTAR SIMBOL -->
+        <div class="content active" id="symbols">
+            <h2>🔤 DAFTAR SIMBOL DAN ARTINYA</h2>
+            
+            <table class="symbol-table">
+                <thead>
+                    <tr>
+                        <th>Simbol</th>
+                        <th>Nama</th>
+                        <th>Arti</th>
+                        <th>Satuan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="symbol">λ</td>
+                        <td><strong>Lambda</strong> (Panjang Gelombang)</td>
+                        <td>Jarak dari satu puncak gelombang ke puncak berikutnya</td>
+                        <td>Meter (m)</td>
+                    </tr>
+                    <tr>
+                        <td class="symbol">f</td>
+                        <td><strong>Frekuensi</strong></td>
+                        <td>Banyaknya gelombang yang terjadi dalam 1 detik</td>
+                        <td>Hertz (Hz)</td>
+                    </tr>
+                    <tr>
+                        <td class="symbol">v</td>
+                        <td><strong>Kecepatan</strong> (Cepat Rambat)</td>
+                        <td>Seberapa cepat gelombang merambat</td>
+                        <td>Meter/detik (m/s)</td>
+                    </tr>
+                    <tr>
+                        <td class="symbol">n</td>
+                        <td><strong>Jumlah</strong> (Banyak Getaran)</td>
+                        <td>Banyaknya getaran atau gelombang yang terjadi</td>
+                        <td>- (tanpa satuan)</td>
+                    </tr>
+                    <tr>
+                        <td class="symbol">t</td>
+                        <td><strong>Waktu</strong></td>
+                        <td>Lama waktu yang dibutuhkan</td>
+                        <td>Detik (s)</td>
+                    </tr>
+                    <tr>
+                        <td class="symbol">s</td>
+                        <td><strong>Jarak</strong></td>
+                        <td>Jarak yang ditempuh gelombang</td>
+                        <td>Meter (m)</td>
+                    </tr>
+                    <tr>
+                        <td class="symbol">T</td>
+                        <td><strong>Periode</strong></td>
+                        <td>Waktu untuk satu gelombang lengkap</td>
+                        <td>Detik (s)</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="important">
+                <p>💡 <strong>Tips Mudah Mengingat:</strong></p>
+                <p>• λ (lambda) = <strong>L</strong>etaknya puncak ke puncak (panjang gelombang)</p>
+                <p>• f = <strong>F</strong>rekuensi = <strong>F</strong>requent (sering) = berapa sering dalam 1 detik</p>
+                <p>• v = <strong>V</strong>elocity (kecepatan)</p>
+                <p>• T = <strong>T</strong>ime untuk satu gelombang (periode)</p>
+            </div>
+            
+            <div class="symbol-detail">
+                <div class="symbol-name">λ (Panjang Gelombang)</div>
+                <p><strong>Arti:</strong> Jarak dari satu puncak gelombang ke puncak berikutnya</p>
+                <p><strong>Contoh:</strong> Pada gelombang air, jika jarak antara dua puncak riak adalah 2 meter, maka λ = 2 m</p>
+                <p><strong>Cara mengukur:</strong> Ukur jarak dari bukit ke bukit berikutnya</p>
+            </div>
+            
+            <div class="symbol-detail">
+                <div class="symbol-name">f (Frekuensi)</div>
+                <p><strong>Arti:</strong> Banyaknya gelombang dalam 1 detik</p>
+                <p><strong>Contoh:</strong> Jika dalam 1 detik terjadi 5 gelombang, maka f = 5 Hz</p>
+                <p><strong>Cara menghitung:</strong> Hitung berapa banyak puncak yang melewati suatu titik dalam 1 detik</p>
+            </div>
+            
+            <div class="symbol-detail">
+                <div class="symbol-name">T (Periode)</div>
+                <p><strong>Arti:</strong> Waktu yang dibutuhkan untuk satu gelombang lengkap</p>
+                <p><strong>Contoh:</strong> Jika dari puncak pertama ke puncak kedua butuh 0.5 detik, maka T = 0.5 s</p>
+                <p><strong>Hubungan dengan f:</strong> T = 1 ÷ f (berbanding terbalik)</p>
+            </div>
+        </div>
+        
+        <!-- RUMUS LENGKAP -->
+        <div class="content" id="formulas">
+            <h2>🧮 RUMUS LENGKAP GETARAN & GELOMBANG</h2>
+            
+            <div class="formula-box">
+                <h3>RUMUS UTAMA (PALING PENTING)</h3>
+                <div class="formula">v = λ × f</div>
+                <p>Kecepatan = Panjang Gelombang × Frekuensi</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>RUMUS FREKUENSI</h3>
+                <div class="formula">f = n ÷ t</div>
+                <p>Frekuensi = Jumlah getaran ÷ Waktu</p>
+                
+                <div class="formula">f = 1 ÷ T</div>
+                <p>Frekuensi = 1 ÷ Periode</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>RUMUS PERIODE</h3>
+                <div class="formula">T = t ÷ n</div>
+                <p>Periode = Waktu ÷ Jumlah getaran</p>
+                
+                <div class="formula">T = 1 ÷ f</div>
+                <p>Periode = 1 ÷ Frekuensi</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>RUMUS PANJANG GELOMBANG (λ)</h3>
+                <div class="formula">λ = v ÷ f</div>
+                <p>Panjang Gelombang = Kecepatan ÷ Frekuensi</p>
+                
+                <div class="formula">λ = v × T</div>
+                <p>Panjang Gelombang = Kecepatan × Periode</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>RUMUS KECEPATAN (v)</h3>
+                <div class="formula">v = λ × f</div>
+                <p>Kecepatan = Panjang Gelombang × Frekuensi</p>
+                
+                <div class="formula">v = λ ÷ T</div>
+                <p>Kecepatan = Panjang Gelombang ÷ Periode</p>
+                
+                <div class="formula">v = s ÷ t</div>
+                <p>Kecepatan = Jarak ÷ Waktu (rumus umum)</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>RUMUS JARAK (s)</h3>
+                <div class="formula">s = v × t</div>
+                <p>Jarak = Kecepatan × Waktu</p>
+            </div>
+            
+            <div class="calculation-example">
+                <div class="example-title">📊 CONTOH MENGGUNAKAN SEMUA RUMUS</div>
+                <p><strong>Soal:</strong> Sebuah gelombang memiliki frekuensi 4 Hz dan panjang gelombang 2 meter.</p>
+                
+                <div class="step">1. Hitung kecepatan (v): v = λ × f = 2 × 4 = 8 m/s</div>
+                <div class="step">2. Hitung periode (T): T = 1 ÷ f = 1 ÷ 4 = 0.25 detik</div>
+                <div class="step">3. Hitung jarak setelah 5 detik: s = v × t = 8 × 5 = 40 meter</div>
+                <div class="step">4. Jika ada 20 gelombang, waktu total: t = n × T = 20 × 0.25 = 5 detik</div>
+            </div>
+            
+            <div class="important">
+                <p>🎯 <strong>RUMUS PALING PENTING YANG HARUS DIINGAT:</strong></p>
+                <div class="formula">v = λ × f</div>
+                <p>Dari rumus ini, semua rumus lain bisa diturunkan!</p>
+            </div>
+        </div>
+        
+        <!-- TIPS & ALASAN -->
+        <div class="content" id="tips">
+            <h2>💡 STRATEGI PENGGUNAAN RUMUS</h2>
+            
+            <div class="strategy-box">
+                <h3>📋 ALUR BERPIKIR MENYELESAIKAN SOAL</h3>
+                <div class="flowchart">
+                    <div class="flow-step">1. Baca soal dengan teliti</div>
+                    <div class="flow-step">2. Identifikasi apa yang DITANYA</div>
+                    <div class="flow-step">3. Tulis apa yang DIKETAHUI</div>
+                    <div class="flow-step">4. Pilih rumus yang menghubungkan DITANYA dan DIKETAHUI</div>
+                    <div class="flow-step">5. Substitusi angka ke rumus</div>
+                    <div class="flow-step">6. Hitung dan beri satuan</div>
+                    <div class="flow-step">7. Periksa apakah jawaban masuk akal</div>
+                </div>
+            </div>
+            
+            <div class="problem-category">
+                <div class="category-title">JENIS SOAL 1: MENCARI FREKUENSI (f)</div>
+                <p><strong>Gunakan rumus ini ketika:</strong></p>
+                <ul>
+                    <li>Soal menyebut "berapa kali dalam 1 detik"</li>
+                    <li>Diketahui jumlah getaran (n) dan waktu (t)</li>
+                    <li>Sudah tahu periode (T) dan ingin cari frekuensi</li>
+                </ul>
+                <p><strong>Rumus yang digunakan:</strong> f = n ÷ t atau f = 1 ÷ T</p>
+                <p><strong>Contoh kata kunci:</strong> "bergetar 60 kali dalam 15 detik", "frekuensi getaran adalah..."</p>
+            </div>
+            
+            <div class="problem-category">
+                <div class="category-title">JENIS SOAL 2: MENCARI PERIODE (T)</div>
+                <p><strong>Gunakan rumus ini ketika:</strong></p>
+                <ul>
+                    <li>Soal menanyakan "waktu untuk satu getaran"</li>
+                    <li>Diketahui waktu total dan jumlah getaran</li>
+                    <li>Sudah tahu frekuensi (f) dan ingin cari periode</li>
+                </ul>
+                <p><strong>Rumus yang digunakan:</strong> T = t ÷ n atau T = 1 ÷ f</p>
+                <p><strong>Contoh kata kunci:</strong> "waktu yang diperlukan untuk satu getaran", "periodenya adalah..."</p>
+            </div>
+            
+            <div class="problem-category">
+                <div class="category-title">JENIS SOAL 3: MENCARI KECEPATAN (v)</div>
+                <p><strong>Gunakan rumus ini ketika:</strong></p>
+                <ul>
+                    <li>Soal tentang gelombang merambat (bunyi, air, cahaya)</li>
+                    <li>Diketahui λ dan f (atau λ dan T)</li>
+                    <li>Soal menanyakan "cepat rambat gelombang"</li>
+                </ul>
+                <p><strong>Rumus yang digunakan:</strong> v = λ × f atau v = λ ÷ T</p>
+                <p><strong>Contoh kata kunci:</strong> "kecepatan gelombang", "cepat rambat bunyi", "merambat dengan kecepatan"</p>
+            </div>
+            
+            <div class="problem-category">
+                <div class="category-title">JENIS SOAL 4: MENCARI PANJANG GELOMBANG (λ)</div>
+                <p><strong>Gunakan rumus ini ketika:</strong></p>
+                <ul>
+                    <li>Soal menyebut "jarak antara dua puncak"</li>
+                    <li>Diketahui kecepatan (v) dan frekuensi (f) atau periode (T)</li>
+                    <li>Ada gambar gelombang dengan skala</li>
+                </ul>
+                <p><strong>Rumus yang digunakan:</strong> λ = v ÷ f atau λ = v × T</p>
+                <p><strong>Contoh kata kunci:</strong> "panjang gelombang", "jarak puncak ke puncak", "lambda (λ)"</p>
+            </div>
+            
+            <div class="note-box">
+                <p>⚠️ <strong>HAL YANG SERING SALAH:</strong></p>
+                <p>1. <strong>Satuan tidak konsisten:</strong> waktu harus detik (bukan menit), panjang harus meter</p>
+                <p>2. <strong>Frekuensi vs Periode terbalik:</strong> ingat f = 1/T (berbanding terbalik!)</p>
+                <p>3. <strong>Lupa konversi satuan:</strong> cm ke m, menit ke detik</p>
+                <p>4. <strong>Salah pilih rumus:</strong> pastikan rumus sesuai dengan yang diketahui dan ditanya</p>
+            </div>
+            
+            <div class="formula-box">
+                <h3>🔑 TRIK CEPAT MENGINGAT</h3>
+                <p><strong>Jika lupa rumus, ingat ini:</strong></p>
+                <p>1. Kecepatan = jarak ÷ waktu (v = s/t) → ini dasar semua</p>
+                <p>2. Untuk gelombang: jarak satu gelombang = λ, waktu satu gelombang = T</p>
+                <p>3. Jadi v = λ ÷ T → karena v = jarak (λ) ÷ waktu (T)</p>
+                <p>4. T = 1/f → maka v = λ × f</p>
+            </div>
+            
+            <div class="important">
+                <p>🎯 <strong>KAPAN HARUS MENGGUNAKAN RUMUS TERTENTU?</strong></p>
+                <p><strong>v = λ × f:</strong> Hampir selalu digunakan dalam soal gelombang</p>
+                <p><strong>f = n/t:</strong> Ketika ada data jumlah getaran dan waktu</p>
+                <p><strong>T = 1/f atau f = 1/T:</strong> Saat konversi antara frekuensi dan periode</p>
+                <p><strong>s = v × t:</strong> Untuk mencari jarak tempuh gelombang</p>
+            </div>
+        </div>
+        
+        <!-- CONTOH SOAL -->
+        <div class="content" id="examples">
+            <h2>📝 CONTOH SOAL LENGKAP DENGAN PENYELESAIAN</h2>
+            
+            <div class="question-box">
+                <div class="question-text">
+                    <strong>Soal 1:</strong> Sebuah bandul sederhana melakukan 40 getaran dalam waktu 20 detik.
+                </div>
+                
+                <div class="calculation-example">
+                    <div class="example-title">ANALISIS SOAL:</div>
+                    <p><strong>Langkah 1 - Identifikasi yang ditanya:</strong></p>
+                    <p>Biasanya soal seperti ini menanyakan frekuensi dan periode</p>
+                    
+                    <p><strong>Langkah 2 - Identifikasi yang diketahui:</strong></p>
+                    <p>n = 40 getaran</p>
+                    <p>t = 20 detik</p>
+                    
+                    <p><strong>Langkah 3 - Pilih rumus:</strong></p>
+                    <p>Untuk frekuensi: f = n ÷ t</p>
+                    <p>Untuk periode: T = t ÷ n atau T = 1 ÷ f</p>
+                    
+                    <div class="step"><strong>Penyelesaian:</strong></div>
+                    <div class="step">a) Frekuensi (f) = n ÷ t = 40 ÷ 20 = 2 Hz</div>
+                    <div class="step">Artinya: Bandul bergetar 2 kali setiap detik</div>
+                    <div class="step">b) Periode (T) = t ÷ n = 20 ÷ 40 = 0,5 detik</div>
+                    <div class="step">Atau: T = 1 ÷ f = 1 ÷ 2 = 0,5 detik</div>
+                    <div class="step">Artinya: Satu getaran membutuhkan waktu 0,5 detik</div>
+                </div>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-text">
+                    <strong>Soal 2:</strong> Gelombang air di kolam memiliki jarak antara dua puncak berurutan sebesar 1,5 meter. Jika dalam 3 detik teramati 4 puncak gelombang melewati sebuah pelampung.
+                </div>
+                
+                <div class="calculation-example">
+                    <div class="example-title">ANALISIS SOAL:</div>
+                    <p><strong>Langkah 1 - Identifikasi:</strong></p>
+                    <p>"jarak antara dua puncak" = panjang gelombang (λ) = 1,5 m</p>
+                    <p>"4 puncak melewati pelampung" = 3 gelombang lengkap (karena puncak pertama ke puncak ke-4 = 3 gelombang)</p>
+                    <p>Waktu = 3 detik</p>
+                    
+                    <p><strong>Langkah 2 - Cari frekuensi dulu:</strong></p>
+                    <div class="step">n = 3 gelombang, t = 3 detik</div>
+                    <div class="step">f = n ÷ t = 3 ÷ 3 = 1 Hz</div>
+                    
+                    <p><strong>Langkah 3 - Cari kecepatan:</strong></p>
+                    <div class="step">v = λ × f = 1,5 × 1 = 1,5 m/s</div>
+                    
+                    <p><strong>Langkah 4 - Cari periode:</strong></p>
+                    <div class="step">T = 1 ÷ f = 1 ÷ 1 = 1 detik</div>
+                    
+                    <p><strong>Kesimpulan:</strong> Gelombang merambat 1,5 m/s, frekuensi 1 Hz, periode 1 detik</p>
+                </div>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-text">
+                    <strong>Soal 3:</strong> Bunyi petir terdengar 4 detik setelah kilat terlihat. Jika cepat rambat bunyi di udara 340 m/s, berapa jarak sumber petir?
+                </div>
+                
+                <div class="calculation-example">
+                    <div class="example-title">ANALISIS SOAL:</div>
+                    <p><strong>Ini adalah soal aplikasi rumus jarak:</strong></p>
+                    <p>Waktu (t) = 4 detik</p>
+                    <p>Kecepatan (v) = 340 m/s</p>
+                    
+                    <p><strong>Rumus yang digunakan:</strong> s = v × t</p>
+                    
+                    <div class="step">Jarak (s) = v × t = 340 × 4 = 1360 meter</div>
+                    <div class="step">Jadi sumber petir berjarak 1,36 km dari pengamat</div>
+                    
+                    <p><strong>Tips:</strong> Soal ini menggunakan rumus dasar s = v × t, tidak perlu rumus gelombang khusus karena hanya mencari jarak tempuh bunyi.</p>
+                </div>
+            </div>
+            
+            <div class="note-box">
+                <p>💡 <strong>POLA UMUM SOAL:</strong></p>
+                <p>1. <strong>Soal getaran:</strong> selalu ada "berapa kali bergetar dalam berapa detik"</p>
+                <p>2. <strong>Soal gelombang:</strong> biasanya ada λ, f, dan v</p>
+                <p>3. <strong>Soal aplikasi:</strong> seperti bunyi petir, gelombang air, dll</p>
+                <p>4. <strong>Soal gambar:</strong> sering ada gambar gelombang dengan skala</p>
+            </div>
+        </div>
+        
+        <!-- LATIHAN -->
+        <div class="content" id="practice">
+            <h2>🎯 LATIHAN SOAL</h2>
+            <p>Pilih jawaban yang menurutmu benar, lalu klik "Cek Jawaban" untuk melihat pembahasan.</p>
+            
+            <div class="question-box">
+                <div class="question-text">
+                    Soal 1: Dalam waktu 0,5 menit, sebuah bandul bergetar sebanyak 90 kali. Frekuensi getaran bandul tersebut adalah...
+                </div>
+                <div class="options">
+                    <div class="option" data-correct="true">A. 3 Hz</div>
+                    <div class="option" data-correct="false">B. 30 Hz</div>
+                    <div class="option" data-correct="false">C. 0,5 Hz</div>
+                    <div class="option" data-correct="false">D. 180 Hz</div>
+                </div>
+                <div class="explanation">
+                    <p><strong>Pembahasan:</strong></p>
+                    <p>Diketahui: t = 0,5 menit = 30 detik (konversi!), n = 90 getaran</p>
+                    <p>Rumus: f = n ÷ t</p>
+                    <p>f = 90 ÷ 30 = 3 Hz</p>
+                    <p><strong>Jadi frekuensinya 3 Hz</strong></p>
+                    <p><em>Tips: Jangan lupa konversi menit ke detik!</em></p>
+                </div>
+                <button class="button button-check" onclick="checkAnswer(this)">Cek Jawaban</button>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-text">
+                    Soal 2: Sebuah gelombang bunyi memiliki frekuensi 250 Hz dan merambat dengan kecepatan 300 m/s. Panjang gelombang bunyi tersebut adalah...
+                </div>
+                <div class="options">
+                    <div class="option" data-correct="false">A. 0,83 m</div>
+                    <div class="option" data-correct="false">B. 1,2 m</div>
+                    <div class="option" data-correct="true">C. 1,2 m</div>
+                    <div class="option" data-correct="false">D. 75000 m</div>
+                </div>
+                <div class="explanation">
+                    <p><strong>Pembahasan:</strong></p>
+                    <p>Diketahui: f = 250 Hz, v = 300 m/s</p>
+                    <p>Rumus: λ = v ÷ f</p>
+                    <p>λ = 300 ÷ 250 = 1,2 meter</p>
+                    <p><strong>Jadi panjang gelombangnya 1,2 meter</strong></p>
+                    <p><em>Tips: v = λ × f bisa diubah menjadi λ = v ÷ f</em></p>
+                </div>
+                <button class="button button-check" onclick="checkAnswer(this)">Cek Jawaban</button>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-text">
+                    Soal 3: Jika periode suatu gelombang adalah 0,02 detik, maka frekuensi gelombang tersebut adalah...
+                </div>
+                <div class="options">
+                    <div class="option" data-correct="false">A. 0,02 Hz</div>
+                    <div class="option" data-correct="false">B. 20 Hz</div>
+                    <div class="option" data-correct="false">C. 200 Hz</div>
+                    <div class="option" data-correct="true">D. 50 Hz</div>
+                </div>
+                <div class="explanation">
+                    <p><strong>Pembahasan:</strong></p>
+                    <p>Diketahui: T = 0,02 detik</p>
+                    <p>Rumus: f = 1 ÷ T</p>
+                    <p>f = 1 ÷ 0,02 = 50 Hz</p>
+                    <p><strong>Jadi frekuensinya 50 Hz</strong></p>
+                    <p><em>Tips: f dan T selalu berbanding terbalik. T kecil → f besar</em></p>
+                </div>
+                <button class="button button-check" onclick="checkAnswer(this)">Cek Jawaban</button>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-text">
+                    Soal 4: Gelombang air laut memiliki panjang gelombang 5 meter dan periode 2 detik. Kecepatan gelombang tersebut adalah...
+                </div>
+                <div class="options">
+                    <div class="option" data-correct="false">A. 0,4 m/s</div>
+                    <div class="option" data-correct="true">B. 2,5 m/s</div>
+                    <div class="option" data-correct="false">C. 10 m/s</div>
+                    <div class="option" data-correct="false">D. 7 m/s</div>
+                </div>
+                <div class="explanation">
+                    <p><strong>Pembahasan:</strong></p>
+                    <p>Diketahui: λ = 5 m, T = 2 s</p>
+                    <p>Rumus: v = λ ÷ T</p>
+                    <p>v = 5 ÷ 2 = 2,5 m/s</p>
+                    <p><strong>Jadi kecepatannya 2,5 m/s</strong></p>
+                    <p><em>Tips: Bisa juga cari f dulu: f = 1/T = 0,5 Hz, lalu v = λ × f = 5 × 0,5 = 2,5 m/s</em></p>
+                </div>
+                <button class="button button-check" onclick="checkAnswer(this)">Cek Jawaban</button>
+            </div>
+            
+            <div class="question-box">
+                <div class="question-text">
+                    Soal 5: Sebuah sumber bunyi mengeluarkan gelombang dengan frekuensi 440 Hz. Jika cepat rambat bunyi di udara 330 m/s, jarak antara dua rapatan berturut-turut adalah...
+                </div>
+                <div class="options">
+                    <div class="option" data-correct="true">A. 0,75 m</div>
+                    <div class="option" data-correct="false">B. 1,33 m</div>
+                    <div class="option" data-correct="false">C. 145200 m</div>
+                    <div class="option" data-correct="false">D. 110 m</div>
+                </div>
+                <div class="explanation">
+                    <p><strong>Pembahasan:</strong></p>
+                    <p>"Jarak antara dua rapatan berturut-turut" = panjang gelombang (λ)</p>
+                    <p>Diketahui: f = 440 Hz, v = 330 m/s</p>
+                    <p>Rumus: λ = v ÷ f</p>
+                    <p>λ = 330 ÷ 440 = 0,75 meter</p>
+                    <p><strong>Jadi jaraknya 0,75 meter</strong></p>
+                    <p><em>Tips: Rapatan = bagian padat gelombang bunyi, jaraknya sama dengan λ</em></p>
+                </div>
+                <button class="button button-check" onclick="checkAnswer(this)">Cek Jawaban</button>
+            </div>
+            
+            <div class="important">
+                <p>📋 <strong>RINGKASAN RUMUS PENTING:</strong></p>
+                <p>1. <span class="highlight">v = λ × f</span> (utama)</p>
+                <p>2. <span class="highlight">f = n ÷ t = 1 ÷ T</span></p>
+                <p>3. <span class="highlight">T = t ÷ n = 1 ÷ f</span></p>
+                <p>4. <span class="highlight">λ = v ÷ f = v × T</span></p>
+                <p>5. <span class="highlight">s = v × t</span></p>
+            </div>
+            
+            <button class="button" onclick="resetAll()" style="background: #FF9800;">🔄 Reset Semua Jawaban</button>
+        </div>
+    </div>
+    
+    <script>
+        // Navigasi menu
+        document.querySelectorAll('.menu-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // Hapus active dari semua tombol
+                document.querySelectorAll('.menu-btn').forEach(b => b.classList.remove('active'));
+                // Tambah active ke tombol yang diklik
+                this.classList.add('active');
+                
+                // Sembunyikan semua konten
+                document.querySelectorAll('.content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Tampilkan konten yang dipilih
+                const target = this.getAttribute('data-target');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+        
+        // Fungsi cek jawaban
+        function checkAnswer(button) {
+            const question = button.parentElement;
+            const options = question.querySelectorAll('.option');
+            const explanation = question.querySelector('.explanation');
+            
+            // Tampilkan penjelasan
+            explanation.classList.add('show');
+            
+            // Tandai jawaban benar/salah
+            options.forEach(option => {
+                if (option.getAttribute('data-correct') === 'true') {
+                    option.classList.add('correct');
+                } else {
+                    option.classList.add('wrong');
+                }
+                option.style.pointerEvents = 'none'; // Nonaktifkan klik
+            });
+            
+            // Nonaktifkan tombol
+            button.disabled = true;
+            button.textContent = '✓ Sudah Dicek';
+        }
+        
+        // Fungsi reset semua
+        function resetAll() {
+            if (confirm('Reset semua jawaban?')) {
+                document.querySelectorAll('.option').forEach(option => {
+                    option.classList.remove('correct', 'wrong');
+                    option.style.pointerEvents = 'auto';
+                });
+                
+                document.querySelectorAll('.explanation').forEach(exp => {
+                    exp.classList.remove('show');
+                });
+                
+                document.querySelectorAll('.button-check').forEach(btn => {
+                    btn.disabled = false;
+                    btn.textContent = 'Cek Jawaban';
+                });
+            }
+        }
+        
+        // Tambahkan event listener untuk pilihan
+        document.querySelectorAll('.option').forEach(option => {
+            option.addEventListener('click', function() {
+                const question = this.closest('.question-box');
+                const options = question.querySelectorAll('.option');
+                
+                // Hapus selected dari semua pilihan di soal ini
+                options.forEach(opt => opt.classList.remove('selected'));
+                
+                // Tambah selected ke pilihan yang diklik
+                this.classList.add('selected');
+            });
+        });
+        
+        // Tambahkan rumus interaktif
+        const formulas = document.querySelectorAll('.formula');
+        formulas.forEach(formula => {
+            formula.addEventListener('mouseenter', function() {
+                this.style.transform = 'scale(1.05)';
+                this.style.transition = 'transform 0.3s';
+            });
+            
+            formula.addEventListener('mouseleave', function() {
+                this.style.transform = 'scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
